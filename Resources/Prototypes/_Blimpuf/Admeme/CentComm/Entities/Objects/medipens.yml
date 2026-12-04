@@ -1,0 +1,115 @@
+- type: entity
+  parent: [BaseHypospray, BaseCentcommContraband]
+  id: BaseMedipenCC
+  name: CDHM medipen
+  description: A single-dose, non-refillable medipen developed by the Central Department of Health and Medicine.
+  components:
+  - type: Item
+    sprite: Objects/Specific/Medical/medipen.rsi
+    inhandVisuals:
+      left:
+      - state: base-needle-inhand-left
+      - state: base-colorA-inhand-left
+        color: "#035D00"  # Green
+      - state: base-colorB-inhand-left
+        color: "#BF8933"  # Gold
+      right:
+      - state: base-needle-inhand-right
+      - state: base-colorA-inhand-right
+        color: "#035D00" # Green
+      - state: base-colorB-inhand-right
+        color: "#BF8933" # Gold
+    size: Tiny
+  - type: Sprite
+    sprite: _Blimpuf/Admeme/CentComm/cc_medipens.rsi
+    layers:
+    - state: ccinjector
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: ccinjector_empty
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 40
+  - type: Injector
+    solutionName: pen
+    currentTransferAmount: null
+    activeModeProtoId: HyposprayInjectMode
+    allowedModes:
+    - HyposprayInjectMode
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 50
+  - type: SpaceGarbage
+  - type: StaticPrice
+    price: 150
+  - type: TrashOnSolutionEmpty
+    solution: pen
+  # Starlight start
+  - type: Tag
+    tags:
+    - Medipen
+  # Starlight end
+
+- type: entity
+  parent: [BaseMedipenCC]
+  id: CombatMedipenCC
+  name: "CDHM medipen #001 'Combat Mix'"
+  description: A single-dose, non-refillable medipen developed by the Central Department of Health and Medicine. It contains an experimental medication mix, desgined as combat medication.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 30
+        reagents:
+        - ReagentId: Omnizine
+          Quantity: 25
+        - ReagentId: TranexamicAcid
+          Quantity: 5
+  - type: StaticPrice
+    price: 250
+
+- type: entity
+  parent: [BaseMedipenCC]
+  id: MedipenCC
+  name: "CDHM medipen #015 'MRI'"
+  description: A single-dose, non-refillable medipen developed by the Central Department of Health and Medicine. It contains an experimental nutrient mix, desgined as 'Meal Ready to Inject'.
+  components:
+  - type: Item
+    sprite: Objects/Specific/Medical/medipen.rsi
+    inhandVisuals:
+      left:
+      - state: base-needle-inhand-left
+      - state: base-colorA-inhand-left
+        color: "#035D00"  # Green
+      - state: base-colorB-inhand-left
+        color: "#FFFFFF"  # White
+      right:
+      - state: base-needle-inhand-right
+      - state: base-colorA-inhand-right
+        color: "#035D00" # Green
+      - state: base-colorB-inhand-right
+        color: "#FFFFFF" # White
+    size: Tiny
+  - type: Sprite
+    sprite: _Blimpuf/Admeme/CentComm/cc_medipens.rsi
+    layers:
+    - state: ccinjector2
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: ccinjector2_empty
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 40
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 20
+        - ReagentId: MilkSoy
+          Quantity: 20
+  - type: StaticPrice
+    price: 250
