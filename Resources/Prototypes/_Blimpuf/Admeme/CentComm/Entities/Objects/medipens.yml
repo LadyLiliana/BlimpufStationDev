@@ -32,7 +32,8 @@
   - type: SolutionContainerManager
     solutions:
       pen:
-        maxVol: 40
+        maxVol: 30
+        canReact: false
   - type: Injector
     solutionName: pen
     currentTransferAmount: null
@@ -73,7 +74,7 @@
 
 - type: entity
   parent: [BaseMedipenCC]
-  id: MedipenCC
+  id: FoodMedipenCC
   name: "CDHM medipen #015 'MRI'"
   description: A single-dose, non-refillable medipen developed by the Central Department of Health and Medicine. It contains an experimental nutrient mix, desgined as 'Meal Ready to Inject'.
   components:
@@ -105,11 +106,54 @@
   - type: SolutionContainerManager
     solutions:
       pen:
-        maxVol: 40
+        maxVol: 30
         reagents:
-        - ReagentId: Vitamin
-          Quantity: 20
+        - ReagentId: CranberrySauce #Actually better than Vitamins
+          Quantity: 10
         - ReagentId: MilkSoy
           Quantity: 20
+  - type: StaticPrice
+    price: 250
+
+- type: entity
+  parent: [BaseMedipenCC]
+  id: PeaceMedipenCC
+  name: "CDHM medipen #051 'Enforced Peace'"
+  description: A single-dose, non-refillable medipen developed by the Central Department of Health and Medicine. It contains an experimental drug mix, designed to pacify agressors to enable a swift arrest without harm.
+  components:
+  - type: Item
+    sprite: Objects/Specific/Medical/medipen.rsi
+    inhandVisuals:
+      left:
+      - state: base-needle-inhand-left
+      - state: base-colorA-inhand-left
+        color: "#BF8933"  # Gold
+      - state: base-colorB-inhand-left
+        color: "#FFFFFF"  # White
+      right:
+      - state: base-needle-inhand-right
+      - state: base-colorA-inhand-right
+        color: "#BF8933"  # Gold
+      - state: base-colorB-inhand-right
+        color: "#FFFFFF" # White
+    size: Tiny
+  - type: Sprite
+    sprite: _Blimpuf/Admeme/CentComm/cc_medipens.rsi
+    layers:
+    - state: ccinjector3
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: ccinjector3_empty
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 30
+        reagents:
+        - ReagentId: Pax
+          Quantity: 15
+        - ReagentId: Fresium
+          Quantity: 15
   - type: StaticPrice
     price: 250

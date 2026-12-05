@@ -1,19 +1,12 @@
 - type: entity
-  name: CentComm mini syringe
-  parent: [ Syringe, BaseCentcommContraband ]
-  description: A regular syringe, reshaped to fit inside of a gun.
-  id: MiniSyringeCC
+  name: CDHM mini syringe
+  parent: [ BaseItem, BaseCentcommContraband ]
+  description: A single-use, non-refillable mini syringe developed by the Central Department of Health and Medicine for use in distance-injection devices.
+  id: BaseMiniSyringeCC
+  abstract: true
   components:
-  - type: AccessReader
-    access: [["CentralCommand"]]
-  - type: Lock  # Does nothing since Injection does not care about Locks
-    mindShieldLock: true
-    unlockOnClick: false
-    useAccess: true
-    autoUnlock: true
-    autoLock: true
-    showLockVerbs: true
-    breakOnAccessBreaker: false
+  - type: Item
+    size: Tiny
   - type: Sprite
     sprite: Objects/Specific/Chemistry/syringe.rsi
     layers:
@@ -24,7 +17,8 @@
   - type: SolutionContainerManager
     solutions:
       injector:
-        maxVol: 5
+        maxVol: 30
+        canReact: false
   - type: SolutionContainerVisuals
     maxFillLevels: 3
     fillBaseName: minisyringe
@@ -36,12 +30,18 @@
     removalTime: 0.25
     embedOnThrow: false
   - type: SolutionInjectWhileEmbedded
-    transferAmount: 1
+    transferAmount: 10
     solution: injector
     updateInterval: 2
   - type: SolutionInjectOnEmbed
-    transferAmount: 1
+    transferAmount: 10
     solution: injector
+  - type: TrashOnSolutionEmpty
+    solution: injector
+  - type: Injector
+    activeModeProtoId: SyringeInjectMode
+    allowedModes:
+    - SyringeInjectMode
   - type: Fixtures
     fixtures:
       fix1:
@@ -71,6 +71,44 @@
     - Syringe
     - Trash
     - SyringeGunAmmo
+  - type: Appearance
+  - type: Damageable # Using the Damagable part to enforce the "single-use" part
+    damageContainer: Inorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 5
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+          params:
+            volume: -4
+      - !type:SpillBehavior
+        solution: injector
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 1
+        transferForensics: true
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 10
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 5
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 2
+    damage:
+      types:
+        Blunt: 5
 
 - type: entity
   name: experimental syringe gun
@@ -126,3 +164,69 @@
     containers:
       storagebase: !type:Container
         ents: []
+
+# Pre-Prepared Projectiles
+
+- type: entity
+  name: "CDHM mini syringe"
+  parent: BaseMiniSyringeCC
+  suffix: Empty
+  description: A single-use, non-refillable mini syringe developed by the Central Department of Health and Medicine for use in distance-injection devices.
+  id: MiniSyringeCCEmpty
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      injector:
+        maxVol: 30
+        canReact: false
+
+- type: entity
+  name: "CDHM mini syringe 'Explosive'"
+  parent: BaseMiniSyringeCC
+  description: A single-use, non-refillable mini syringe developed by the Central Department of Health and Medicine for use in distance-injection devices. It contains an explosive mixture.
+  id: MiniSyringeCCExplosive
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      injector:
+        maxVol: 30
+        canReact: false
+        reagents:
+        - ReagentId: Potassium
+          Quantity: 15
+        - ReagentId: Water
+          Quantity: 15
+
+- type: entity
+  name: "CDHM mini syringe 'Arsonist'"
+  parent: BaseMiniSyringeCC
+  description: A single-use, non-refillable mini syringe developed by the Central Department of Health and Medicine for use in distance-injection devices. It contains a self-igniting mixture.
+  id: MiniSyringeCCBurn
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      injector:
+        maxVol: 30
+        canReact: false
+        reagents:
+        - ReagentId: Phlogiston
+          Quantity: 0.01
+        - ReagentId: Napalm
+          Quantity: 29.99
+
+- type: entity
+  name: "CDHM mini syringe 'Combat Mix'"
+  parent: BaseMiniSyringeCC
+  description: A single-use, non-refillable mini syringe developed by the Central Department of Health and Medicine for use in distance-injection devices.  It contains an experimental medication mix, desgined as combat medication.
+  id: MiniSyringeCCHealing
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      injector:
+        maxVol: 30
+        canReact: false
+        reagents:
+        - ReagentId: Omnizine
+          Quantity: 25
+        - ReagentId: TranexamicAcid
+          Quantity: 5

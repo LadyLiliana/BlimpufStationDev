@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ClothingBeltStorageBase, AllowSuitStorageClothing, BaseCentcommContraband]
+  parent: [ClothingBeltStorageBase, AllowSuitStorageClothing, ContentsExplosionResistanceBase, BaseCentcommContraband]
   id: ClothingCCBandolier
   name: CDHM bandolier
   description: A bandolier for specialized medical professionals.
@@ -13,6 +13,8 @@
     - outerClothing
   - type: Item
     size: Normal
+  - type: ExplosionResistance
+    damageCoefficient: 0
   - type: Storage
     whitelist:  # Identical to Medical Belt
       tags:

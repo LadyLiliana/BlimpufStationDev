@@ -2,11 +2,13 @@
 
 - type: entity
   id: VialCaseCC
-  parent: [ BaseStorageItem, BaseBagOpenClose, BaseCentcommContraband ]
+  parent: [ BaseStorageItem, BaseBagOpenClose, ContentsExplosionResistanceBase, BaseCentcommContraband ]
   name: CentComm vial case
   description: A convenient, compact box with 6 empty vials.
   components:
-  - type: LockVisuals # Still need to add those
+  - type: ExplosionResistance
+    damageCoefficient: 0
+  - type: LockVisuals
   - type: LockedStorage
   - type: AccessReader
     access: [["CentralCommand"]]
@@ -53,6 +55,10 @@
   - type: Storage
     grid:
     - 0,0,2,1
+    maxItemSize: Tiny
+    whitelist:
+       tags:
+        - Vial
   - type: Item
     sprite: _Blimpuf/Admeme/CentComm/cc_vial_case.rsi
     size: Small
@@ -79,12 +85,93 @@
   - type: Appearance
 
 - type: entity
+  id: MiniSyringeCaseCC
+  suffix: Empty
+  parent: [ BaseStorageItem, BaseBagOpenClose, ContentsExplosionResistanceBase, BaseCentcommContraband ]
+  name: CentComm mini syringe case
+  description: A locked case to store mini syringes safely.
+  components:
+  - type: ExplosionResistance
+    damageCoefficient: 0
+  - type: LockVisuals
+  - type: LockedStorage
+  - type: AccessReader
+    access: [["CentralCommand"]]
+  - type: Lock
+    mindShieldLock: true
+    unlockOnClick: false
+    useAccess: true
+    autoUnlock: true
+    autoLock: false
+    showLockVerbs: true
+    breakOnAccessBreaker: false
+  - type: Sprite
+    sprite: _Blimpuf/Admeme/CentComm/cc_vial_case.rsi
+    layers:
+    - state: locked
+      map: [ "enum.LockVisualLayers.Lock" ]
+      shader: unshaded
+    - state: unlocked
+      map: [ light ]
+      shader: unshaded
+      visible: false
+    - state: closed
+      map: ["closeLayer"]
+    - state: open
+      map: ["openLayer"]
+    - state: vial1
+      map: ["vial1"]
+      visible: false
+    - state: vial2
+      map: ["vial2"]
+      visible: false
+    - state: vial3
+      map: ["vial3"]
+      visible: false
+    - state: vial4
+      map: ["vial4"]
+      visible: false
+    - state: vial5
+      map: ["vial5"]
+      visible: false
+    - state: vial6
+      map: ["vial6"]
+      visible: false
+  - type: Storage
+    grid:
+    - 0,0,2,1
+    maxItemSize: Tiny
+    whitelist:
+       tags:
+        - SyringeGunAmmo
+  - type: Item
+    sprite: _Blimpuf/Admeme/CentComm/cc_vial_case.rsi
+    size: Small
+    shape:
+    - 0,0,1,1
+    storedRotation: 90
+  - type: ItemCounter
+    count:
+      tags: [SyringeGunAmmo]
+    composite: true
+    layerStates:
+    - vial1
+    - vial2
+    - vial3
+    - vial4
+    - vial5
+    - vial6
+  - type: Appearance
+
+- type: entity
   id: BottleCaseCC
-  parent: [ BaseBottleCase, BaseCentcommContraband ]
+  parent: [ BaseBottleCase, ContentsExplosionResistanceBase, BaseCentcommContraband ]
   name: chemical case
   suffix: CentComm
   description: A plastic case with slots for bottles.
   components:
+  - type: ExplosionResistance
+    damageCoefficient: 0
   - type: LockVisuals
   - type: LockedStorage
   - type: AccessReader
@@ -148,11 +235,13 @@
 
 - type: entity
   id: PenPackCC
-  parent: [ BasePenPack, BaseCentcommContraband ]
+  parent: [ BasePenPack, ContentsExplosionResistanceBase, BaseCentcommContraband ]
   name: autoinjector pack
   suffix: CentComm
   description: A pouch filled with some autoinjectors.
   components:
+  - type: ExplosionResistance
+    damageCoefficient: 0
   - type: LockVisuals
   - type: LockedStorage
   - type: AccessReader
@@ -304,3 +393,83 @@
         - id: ChemistryBottleSpaceMirage
         - id: ChemistryBottleHappiness
         - id: ChemistryBottleTHC
+
+# ----- Filled Medipen Cases -----
+
+- type: entity
+  id: PenPackCCFilled
+  suffix: CentComm, Variety
+  parent: PenPackCC
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CombatMedipenCC
+          amount: 2
+        - id: FoodMedipenCC
+          amount: 2
+        - id: PeaceMedipenCC
+          amount: 2
+
+- type: entity
+  id: PenPackCCFilledCombat
+  suffix: CentComm, CombatMix
+  parent: PenPackCC
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CombatMedipenCC
+          amount: 6
+
+- type: entity
+  id: PenPackCCFilledFood
+  suffix: CentComm, MRI
+  parent: PenPackCC
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: FoodMedipenCC
+          amount: 6
+
+# ----- Filled Mini Syringe Cases -----
+
+- type: entity
+  id: MiniSyringeCaseCCFilledExplosive
+  suffix: Explosive
+  parent: MiniSyringeCaseCC
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MiniSyringeCCExplosive
+          amount: 6
+
+- type: entity
+  id: MiniSyringeCaseCCFilledBurn
+  suffix: Arsonist
+  parent: MiniSyringeCaseCC
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MiniSyringeCCBurn
+          amount: 6
+
+- type: entity
+  id: MiniSyringeCaseCCFilledHealing
+  suffix: Combat Mix
+  parent: MiniSyringeCaseCC
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MiniSyringeCCHealing
+          amount: 6
