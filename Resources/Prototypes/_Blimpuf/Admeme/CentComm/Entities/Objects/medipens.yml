@@ -157,3 +157,44 @@
           Quantity: 15
   - type: StaticPrice
     price: 250
+
+- type: entity
+  parent: [BaseMedipenCC]
+  id: AntiRotMedipenCC
+  name: "CDHM medipen #009 'Rot Reversal'"
+  description: A single-dose, non-refillable medipen developed by the Central Department of Health and Medicine. It contains an experimental drug, designed to reverse the effect of rotting.
+  components:
+  - type: Item
+    sprite: Objects/Specific/Medical/medipen.rsi
+    inhandVisuals:
+      left:
+      - state: base-needle-inhand-left
+      - state: base-colorA-inhand-left
+        color: "#BF8933"  # Gold
+      - state: base-colorB-inhand-left
+        color: "#035D00" # Green
+      right:
+      - state: base-needle-inhand-right
+      - state: base-colorA-inhand-right
+        color: "#BF8933"  # Gold
+      - state: base-colorB-inhand-right
+        color: "#035D00" # Green
+    size: Tiny
+  - type: Sprite
+    sprite: _Blimpuf/Admeme/CentComm/cc_medipens.rsi
+    layers:
+    - state: ccinjector4
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: ccinjector4_empty
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 30
+        reagents:
+        - ReagentId: AmbuzolPlus
+          Quantity: 30
+  - type: StaticPrice
+    price: 250

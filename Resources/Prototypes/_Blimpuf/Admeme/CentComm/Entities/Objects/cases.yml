@@ -257,7 +257,7 @@
   - type: Storage
     maxItemSize: Tiny
     grid:
-    - 0,0,1,1
+    - 0,0,1,2
     whitelist:
        tags:
         - Medipen
